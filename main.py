@@ -104,3 +104,61 @@ print(
         R_multiple=lambda x: x["pnl"] / (x["equity_before_trade"] * 0.01)
     )["R_multiple"].describe()
 )
+
+from src.validation.walk_forward import walk_forward_validation
+
+thresholds = [0.45, 0.50, 0.52, 0.55, 0.57, 0.60, 0.65]
+
+wf_results = walk_forward_validation(
+    df=df,
+    features=features,
+    thresholds=thresholds,
+)
+
+print("\n=== WALK FORWARD RESULTS ===")
+print(wf_results)
+
+print("\n=== WALK FORWARD SUMMARY ===")
+print(wf_results[[
+    "test_return",
+    "test_sharpe",
+    "test_drawdown",
+    "test_profit_factor",
+    "buy_hold_return",
+    "n_trades",
+    "time_in_market"
+]].mean())
+
+from src.validation.walk_forward_yearly import walk_forward_yearly
+
+thresholds = [0.45, 0.50, 0.52, 0.55, 0.57, 0.60, 0.65]
+
+yearly_results = walk_forward_yearly(
+    df=df,
+    features=features,
+    thresholds=thresholds,
+    train_years=8,
+    val_years=2,
+    test_years=1,
+    start_year=2015,
+)
+
+print("\n=== YEARLY WALK FORWARD RESULTS ===")
+print(yearly_results)
+
+print("\n=== YEARLY WALK FORWARD SUMMARY ===")
+print(yearly_results[[
+    "test_return",
+    "test_sharpe",
+    "test_drawdown",
+    "test_profit_factor",
+    "buy_hold_return",
+    "n_trades",
+    "time_in_market"
+]].mean())
+
+print("\n=== POSITIVE YEARS ===")
+print((yearly_results["test_return"] > 0).mean())
+
+print("\n=== YEARS BEATING BUY & HOLD ===")
+print((yearly_results["test_return"] > yearly_results["buy_hold_return"]).mean())

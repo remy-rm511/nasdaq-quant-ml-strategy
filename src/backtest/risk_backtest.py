@@ -15,6 +15,8 @@ def backtest_long_atr(
     max_hold_days=5,
     fee_bps=1.0,
     slippage_bps=2.0,
+    setup_filter_col=None,
+    setup_filter_min_value=None,
 ):
     df = df_test.copy()
 
@@ -76,28 +78,40 @@ def backtest_long_atr(
         if position is not None:
             holding_days = i - position["entry_i"] + 1
 
-            hit_stop = row["low"] <= position["stop_price"]
-            hit_tp = row["high"] >= position["take_profit"]
-
             exit_price = None
             exit_reason = None
 
-            # Hypothèse conservatrice : si TP et SL touchés le même jour, SL d'abord
-            if hit_stop and hit_tp:
-                exit_price = position["stop_price"] * (1 - slippage)
-                exit_reason = "stop_and_tp_same_day_conservative_stop"
+            # Gap risk réaliste :
+            # si le marché ouvre sous le stop, on sort à l'open, pas au stop théorique
+            if row["open"] <= position["stop_price"]:
+                exit_price = row["open"] * (1 - slippage)
+                exit_reason = "gap_stop_loss"
 
-            elif hit_stop:
-                exit_price = position["stop_price"] * (1 - slippage)
-                exit_reason = "stop_loss"
+            # si le marché ouvre au-dessus du take profit, on sort à l'open
+            elif row["open"] >= position["take_profit"]:
+                exit_price = row["open"] * (1 - slippage)
+                exit_reason = "gap_take_profit"
 
-            elif hit_tp:
-                exit_price = position["take_profit"] * (1 - slippage)
-                exit_reason = "take_profit"
+            else:
+                hit_stop = row["low"] <= position["stop_price"]
+                hit_tp = row["high"] >= position["take_profit"]
 
-            elif holding_days >= max_hold_days:
-                exit_price = row["close"] * (1 - slippage)
-                exit_reason = "max_holding"
+                # Hypothèse conservatrice : si TP et SL touchés le même jour, SL d'abord
+                if hit_stop and hit_tp:
+                    exit_price = position["stop_price"] * (1 - slippage)
+                    exit_reason = "stop_and_tp_same_day_conservative_stop"
+
+                elif hit_stop:
+                    exit_price = position["stop_price"] * (1 - slippage)
+                    exit_reason = "stop_loss"
+
+                elif hit_tp:
+                    exit_price = position["take_profit"] * (1 - slippage)
+                    exit_reason = "take_profit"
+
+                elif holding_days >= max_hold_days:
+                    exit_price = row["close"] * (1 - slippage)
+                    exit_reason = "max_holding"
 
             if exit_price is not None:
                 shares = position["shares"]
@@ -148,7 +162,12 @@ def backtest_long_atr(
         # 4. Signal après clôture → entrée demain
         # =========================
         if position is None and i < len(df) - 1:
-            if row["proba"] > threshold and not np.isnan(row["atr_14"]):
+            setup_ok = True
+
+            if setup_filter_col is not None:
+                setup_ok = row[setup_filter_col] >= setup_filter_min_value
+
+            if row["proba"] > threshold and setup_ok and not np.isnan(row["atr_14"]):
                 pending_entry = {
                     "signal_date": date,
                     "proba": row["proba"],
