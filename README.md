@@ -703,36 +703,83 @@ The current version is intentionally honest about its limits:
 
 ## Roadmap
 
-The next research phase is not to overfit this same signal.  
-The next phase is to search for a stronger and more original alpha.
+This project is considered a completed V0 research pipeline.
 
-Planned roadmap after this research report:
+The objective is not to overfit the same Nasdaq / QQQ signal further.  
+The next step is to extend the same research discipline to harder and more realistic quantitative research problems.
 
-1. **Short-side research**
-   - build a separate bearish target;
-   - test short signals only in appropriate regimes;
-   - compare long-only vs long/flat/short logic.
+### Follow-Up Research Project
 
-2. **Intraday research**
-   - move from daily QQQ data to intraday data;
-   - evaluate whether FVG, liquidity zones, order blocks, and reaction setups can be measured quantitatively.
+This roadmap led to a second research project:
 
-3. **FVG / order-block feature engineering**
-   - convert discretionary trader concepts into measurable features;
-   - test whether they add real predictive value.
+**Market-Neutral Quant ML Alpha Research**
 
-4. **Deep learning research**
-   - only after a stronger signal is found;
-   - compare LSTM / Transformer-style models against the current XGBoost baseline;
-   - avoid using deep learning just for cosmetic complexity.
+The goal of the second project is to move beyond a single-asset long-only Nasdaq strategy toward:
 
-5. **Multi-asset robustness**
-   - test whether the pipeline generalizes beyond QQQ;
-   - evaluate ETFs, futures, or sector proxies.
+- cross-sectional residual alpha research;
+- multi-asset ETF ranking;
+- residual return modeling;
+- long/short portfolio construction;
+- beta control;
+- transaction costs and turnover;
+- walk-forward / OOS validation;
+- advanced statistical testing;
+- regime analysis;
+- PCA / covariance risk diagnostics.
 
-6. **Stronger alpha research**
-   - restart the signal search process with the full research pipeline now available;
-   - aim for a stronger edge while preserving the same validation discipline.
+The second project does not replace this Nasdaq project.  
+It extends the same disciplined research methodology to a harder alpha research problem.
+
+### Project Continuity
+
+The research roadmap is now structured as:
+
+```text
+Project 1: Nasdaq Quant ML Strategy
+  → single-asset directional Quant ML research;
+  → XGBoost, walk-forward validation, backtesting, risk management and bootstrap.
+
+Project 2: Market-Neutral Quant ML Alpha Research
+  → cross-sectional residual alpha research;
+  → ETF ranking, portfolio construction, beta control, costs, OOS validation, regime analysis and PCA risk diagnostics.
+
+Project 2 V1: Regime-Aware Portfolio Overlay
+  → improve the second project after publication;
+  → test whether ex-ante regime filters can reduce exposure in unfavorable regimes.
+
+Project 3: C++ Quant Research Infrastructure
+  → separate future project;
+  → build a faster backtesting engine, portfolio optimizer or risk engine in C++;
+  → connect C++ infrastructure with Python research workflows.
+```
+
+### Future Research Directions
+
+Future work will focus on three directions.
+
+1. **Regime-aware portfolio overlay**
+   - use ex-ante regime information;
+   - reduce exposure in unfavorable regimes;
+   - test whether dispersion, breadth, volatility or correlation regimes improve robustness.
+
+2. **Cross-sectional alpha research expansion**
+   - test larger universes;
+   - evaluate whether the research pipeline generalizes beyond QQQ and ETFs;
+   - consider survivorship-aware equity data if moving toward single-name stocks.
+
+3. **C++ quantitative research infrastructure**
+   - build a C++ backtesting engine or portfolio optimizer;
+   - improve execution speed and research engineering quality;
+   - connect C++ components to Python for experimentation and analysis.
+
+The long-term goal is to keep the same research discipline:
+
+```text
+hypothesis → clean data → anti-bias protocol → validation → portfolio construction → risk controls → honest conclusion
+```
+
+The next projects are not cosmetic extensions.  
+They are designed to make the research process more realistic, more scalable and more defensible in a Quant Research interview.
 
 ---
 
