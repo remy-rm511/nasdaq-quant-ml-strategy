@@ -712,7 +712,8 @@ The next step is to extend the same research discipline to harder and more reali
 
 This roadmap led to a second research project:
 
-**Market-Neutral Quant ML Alpha Research**
+**Market-Neutral Quant ML Alpha Research**  
+Repository: [market-neutral-quant-ml-alpha-research](https://github.com/remy-rm511/market-neutral-quant-ml-alpha-research)
 
 The goal of the second project is to move beyond a single-asset long-only Nasdaq strategy toward:
 
@@ -730,21 +731,23 @@ The goal of the second project is to move beyond a single-asset long-only Nasdaq
 The second project does not replace this Nasdaq project.  
 It extends the same disciplined research methodology to a harder alpha research problem.
 
-### Project Continuity
+---
+
+## Project Continuity
 
 The research roadmap is now structured as:
 
 ```text
-Project 1: Nasdaq Quant ML Strategy
+Project 1: Nasdaq Quant ML Research
   → single-asset directional Quant ML research;
-  → XGBoost, walk-forward validation, backtesting, risk management and bootstrap.
+  → XGBoost, walk-forward validation, realistic backtesting, risk management and bootstrap.
 
 Project 2: Market-Neutral Quant ML Alpha Research
   → cross-sectional residual alpha research;
   → ETF ranking, portfolio construction, beta control, costs, OOS validation, regime analysis and PCA risk diagnostics.
 
 Project 2 V1: Regime-Aware Portfolio Overlay
-  → improve the second project after publication;
+  → continuation of Project 2 after publication;
   → test whether ex-ante regime filters can reduce exposure in unfavorable regimes.
 
 Project 3: C++ Quant Research Infrastructure
@@ -753,24 +756,29 @@ Project 3: C++ Quant Research Infrastructure
   → connect C++ infrastructure with Python research workflows.
 ```
 
-### Future Research Directions
+---
+
+## Future Research Directions
 
 Future work will focus on three directions.
 
-1. **Regime-aware portfolio overlay**
-   - use ex-ante regime information;
-   - reduce exposure in unfavorable regimes;
-   - test whether dispersion, breadth, volatility or correlation regimes improve robustness.
+### 1. Regime-Aware Portfolio Research
 
-2. **Cross-sectional alpha research expansion**
-   - test larger universes;
-   - evaluate whether the research pipeline generalizes beyond QQQ and ETFs;
-   - consider survivorship-aware equity data if moving toward single-name stocks.
+- use ex-ante regime information;
+- reduce exposure in unfavorable regimes;
+- test whether dispersion, breadth, volatility or correlation regimes improve robustness.
 
-3. **C++ quantitative research infrastructure**
-   - build a C++ backtesting engine or portfolio optimizer;
-   - improve execution speed and research engineering quality;
-   - connect C++ components to Python for experimentation and analysis.
+### 2. Cross-Sectional Alpha Research Expansion
+
+- test larger universes;
+- evaluate whether the research pipeline generalizes beyond QQQ and ETFs;
+- consider survivorship-aware single-name equity data for future research.
+
+### 3. C++ Quantitative Research Infrastructure
+
+- build a C++ backtesting engine or portfolio optimizer;
+- improve execution speed and research engineering quality;
+- connect C++ components to Python for experimentation and analysis.
 
 The long-term goal is to keep the same research discipline:
 
